@@ -11,6 +11,8 @@
 #include <time.h>
 #include<allegro5/allegro_image.h>
 #include "LaboratorioJOGO.h"
+#include<allegro5/allegro_audio.h>
+#include <allegro5/allegro_acodec.h>
 
 typedef struct {
 	float x;
@@ -166,7 +168,7 @@ void movimentacao(Personagem* p, int largura_tela) {
 	}
 }
 
-void  projetil(float* balaX, float* balaY, bool* balaAtiva, float xi, float xf, float yi, float yf, int largura_tela, bool* mouseAnterior, bool* virou, bool* balaVirou, int* corBala, int* corProjetil, bool ativoP, int misturaFeita) {
+void  projetil(float* balaX, float* balaY, bool* balaAtiva, float xi, float xf, float yi, float yf, int largura_tela, bool* mouseAnterior, bool* virou, bool* balaVirou, int* corBala, int* corProjetil, bool ativoP, int misturaFeita, ALLEGRO_SAMPLE *tiro[]) {
 
 	ALLEGRO_MOUSE_STATE mouse;
 	al_get_mouse_state(&mouse);
@@ -212,6 +214,16 @@ void  projetil(float* balaX, float* balaY, bool* balaAtiva, float xi, float xf, 
 		}
 		*balaY = yi + (yf - yi) / 2;
 		*balaAtiva = true;
+
+		if (*corProjetil == 0) {
+			al_play_sample(tiro[0], 1.0, 0.0, 1.0, ALLEGRO_PLAYMODE_ONCE, NULL);
+		}
+		else if (*corProjetil == 1) {
+			al_play_sample(tiro[1], 0.3, 0.0, 1.0, ALLEGRO_PLAYMODE_ONCE, NULL);
+		}
+		else {
+			al_play_sample(tiro[2], 0.3, 0.0, 1.0, ALLEGRO_PLAYMODE_ONCE, NULL);
+		}
 	}
 
 	*mouseAnterior = mouseAtual;
@@ -231,15 +243,18 @@ void  projetil(float* balaX, float* balaY, bool* balaAtiva, float xi, float xf, 
 	if (*corProjetil == 0) {
 		cor = al_map_rgb(0, 0, 255);
 		al_draw_rectangle(280, 400, 380, 460, al_map_rgb(0, 0, 255), 4);
+	
 		
 	}
 	else if (*corProjetil == 1) {
 		cor = al_map_rgb(255, 255, 255);
 		al_draw_rectangle(400, 400, 500, 460, al_map_rgb(255, 255, 255), 4);
+	
 	}
 	else {
 		cor = al_map_rgb(255, 255, 0);
 		al_draw_rectangle(160, 400, 260, 460, al_map_rgb(255, 255, 0), 4);
+		
 	}
 
 	//desenhando a bala de acordo com a cor
@@ -499,6 +514,9 @@ int main() {
 	al_init_font_addon();
 	al_init_ttf_addon();
 	al_init_image_addon();
+	al_install_audio();
+	al_init_acodec_addon();
+	al_reserve_samples(4);
 	//
 
 	//display dimensões (tela)
@@ -523,6 +541,18 @@ int main() {
 	ALLEGRO_BITMAP* inimigoMetal = al_load_bitmap("Imagens/inimigoMetal.png");
 	ALLEGRO_BITMAP* inimigoNatural = al_load_bitmap("Imagens/inimigoNatural.png");
 
+	//sons
+	ALLEGRO_SAMPLE* trilha = al_load_sample("Sons/trilha_sonora.ogg");
+	ALLEGRO_SAMPLE* morte = al_load_sample("Sons/morte_pers.ogg");
+	ALLEGRO_SAMPLE* notificacao = al_load_sample("Sons/notificacao.mp3");
+	ALLEGRO_SAMPLE* tiro[3] = {
+		tiro[0] = al_load_sample("Sons/som_natural.mp3"),
+		tiro[1] = al_load_sample("Sons/som_metal.mp3"),
+		tiro[2] = al_load_sample("Sons/som_leve.mp3")
+	};
+
+	
+
 	if (menuImg == NULL || personagemImg == NULL || personagemJump == NULL || chaoImg == NULL || laboratorioIMG == NULL || elementoLeve == NULL || elementoPesado == NULL || receita == NULL) {
 		printf("Erro ao carregar imagens!\n");
 		return -1;
@@ -546,6 +576,9 @@ int main() {
 	bool mostrarReceita = false;
 	bool rodandoJogo = false;
 	bool reacao = false;
+	bool somMorteTocado = false;
+	bool somNotificacao = false;
+	bool somNotificacao2 = false;
 	int tempoMensagem = 0;
 	int misturas = 0;
 	int misturaFeita = 0;
@@ -615,7 +648,7 @@ int main() {
 		{ "Enxofre", "S", 4, 16, 32, 0, 380, 400, 109, 128}
 	};
 
-
+	al_play_sample(trilha, 0.5, 0.0, 1.0, ALLEGRO_PLAYMODE_LOOP, NULL);
 //jogo rodando
 	while (rodando) {
 		ALLEGRO_EVENT evento;
@@ -638,6 +671,7 @@ int main() {
 			al_get_mouse_state(&mouse);
 
 			
+			//al_play_sample(morte, 1.0, 0.0, 1.0, ALLEGRO_PLAYMODE_ONCE, NULL);
 
 			if (menu == true && jogo == false && laboratorio == false) // menu rodando
 			{
@@ -666,6 +700,7 @@ int main() {
 					principal.contadorFrameWalk = 0;
 					principal.framePulo = 0;
 					principal.contadorFramePulo = 0;
+					somMorteTocado = false;
 
 					//
 					//reiniciando waves
@@ -723,16 +758,26 @@ int main() {
 			else if (menu == false && jogo == true && laboratorio == false && prontoPJogo == true && rodandoJogo == true)// jogo rodando
 			{
 				//codigo mensagem
-				if (pontos >= 1000 && misturaFeita == 1 && misturas == 0)
+				if (pontos >= 100 && misturaFeita == 1 && misturas == 0)
 				{
 					misturas++;
 					mostrarReceita = true;
 					tempoMensagem = 180;
+
+					if (somNotificacao == false) {
+						al_play_sample(notificacao, 1.0, 0.0, 1.0, ALLEGRO_PLAYMODE_ONCE, NULL);
+						somNotificacao = true;
+					}
 				}
-				if (pontos >= 2000 && misturaFeita == 2 && misturas == 1) {
+				if (pontos >= 200 && misturaFeita == 2 && misturas == 1) {
 					misturas++;
 					mostrarReceita = true;
 					tempoMensagem = 180;
+
+					if (somNotificacao2 == false) {
+						al_play_sample(notificacao, 1.0, 0.0, 1.0, ALLEGRO_PLAYMODE_ONCE, NULL);
+						somNotificacao2 = true;
+					}
 				}
 
 				if (mostrarReceita == true)
@@ -826,11 +871,21 @@ int main() {
 
 				}
 				else {
-					principal.ativo = false;
+					if (principal.vida <= 0) {
+						principal.ativo = false;
+					
+
+
+						if (somMorteTocado == false) {
+							al_play_sample(morte, 1.0, 0.0, 1.0, ALLEGRO_PLAYMODE_ONCE, NULL);
+							somMorteTocado = true;
+						}
+					}
+
 				}
 
 				//função projetil float *balaX, float *balaY, bool *balaAtiva, float xf, float yi, float yf, int largura_tela, bool *mouseAnterior, bool *mouseAtual
-				projetil(&balaX, &balaY, &balaAtiva, principal.xi, principal.xf, principal.yi, principal.yf, largura_tela, &mouseAnterior, &principal.virou, &balaVirou, &corBala, &corProjetil, principal.ativo, misturaFeita);
+				projetil(&balaX, &balaY, &balaAtiva, principal.xi, principal.xf, principal.yi, principal.yf, largura_tela, &mouseAnterior, &principal.virou, &balaVirou, &corBala, &corProjetil, principal.ativo, misturaFeita, tiro);
 
 				for (int i = 0; i < quantidadeInimigos; i++) {
 					colisaoBala(&balaX, &balaY, &balaAtiva, &balaVirou, &corProjetil, &inimigo[i], &pontos);
@@ -926,6 +981,8 @@ int main() {
 		al_flip_display();
 	}
 
+	al_destroy_sample(trilha);
+	al_destroy_sample(morte);
 	al_destroy_bitmap(elementoLeve);
 	al_destroy_bitmap(elementoNatural);
 	al_destroy_bitmap(inimigoLeve);
@@ -942,6 +999,7 @@ int main() {
 	al_uninstall_keyboard();
 	al_uninstall_mouse();
 	al_destroy_display(display);
+	al_uninstall_audio(); 
 
 	return 0;
 }
