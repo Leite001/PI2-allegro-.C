@@ -679,7 +679,7 @@ int main() {
 				al_draw_scaled_bitmap(menuImg, 0, 0, al_get_bitmap_width(menuImg), al_get_bitmap_height(menuImg), 0, 0, largura_tela, altura_tela, 0);
 				//al_draw_rectangle(340, 259, 520, 299, al_map_rgb(255, 0, 0), 5);
 				//al_draw_rectangle(340, 365, 520, 420, al_map_rgb(255, 0, 0), 5);
-
+				
 				if (prontoPJogo == false) {
 					al_draw_textf(fonte, al_map_rgb(255, 0, 0), 340, 265, 0, "-----------------------");
 				}
@@ -758,7 +758,7 @@ int main() {
 			else if (menu == false && jogo == true && laboratorio == false && prontoPJogo == true && rodandoJogo == true)// jogo rodando
 			{
 				//codigo mensagem
-				if (pontos >= 100 && misturaFeita == 1 && misturas == 0)
+				if (pontos >= 1000 && misturaFeita == 1 && misturas == 0)
 				{
 					misturas++;
 					mostrarReceita = true;
@@ -769,7 +769,7 @@ int main() {
 						somNotificacao = true;
 					}
 				}
-				if (pontos >= 200 && misturaFeita == 2 && misturas == 1) {
+				if (pontos >= 2000 && misturaFeita == 2 && misturas == 1) {
 					misturas++;
 					mostrarReceita = true;
 					tempoMensagem = 180;

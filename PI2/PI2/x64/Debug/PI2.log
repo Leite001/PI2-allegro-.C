@@ -1,3 +1,2 @@
-﻿  Skelements.c
-C:\Users\arthu\OneDrive\Documentos\GitHub\PI2-allegro-.C\PI2\Skelements.c(967,63): warning C4133: 'função': tipos incompatíveis - de 'ALLEGRO_KEYBOARD_STATE *' para 'ALLEGRO_KEYBOARD_EVENT *'
+﻿  LaboratorioJOGO.c
   PI2.vcxproj -> C:\Users\arthu\OneDrive\Documentos\GitHub\PI2-allegro-.C\PI2\x64\Debug\PI2.exe
