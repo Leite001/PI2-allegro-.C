@@ -47,14 +47,38 @@ typedef struct {
 	int contadorFramePulo;
 }Personagem;
 
+int carregar_record() {
+	FILE* arquivo;
+	int record = 0;
 
-void recordPontos(Personagem p, int pontos, int* record) {
+	fopen_s(&arquivo, "record.txt", "r");
 
-	if (p.ativo == false && pontos > *record) {
-		*record = pontos;
+	if (arquivo != NULL) {
+		fscanf_s(arquivo, "%d", &record);
+		fclose(arquivo);
 	}
+	printf("Recorde carregado: %d\n", record);
+	return record;
+}
 
+void salvar_record(int record) {
+	FILE* arquivo;
 
+	fopen_s(&arquivo, "record.txt", "w");
+
+	if (arquivo != NULL) {
+		fprintf(arquivo, "%d", record);
+		fclose(arquivo);
+	}
+	printf("Salvando recorde: %d\n", record);
+}
+
+void recordPontos(int pontos, int* record) {
+
+	if (pontos > *record) {
+		*record = pontos;
+		salvar_record(*record);
+	}
 }
 
 void movimentacao(Personagem* p, int largura_tela) {
@@ -525,7 +549,7 @@ int main() {
 	ALLEGRO_DISPLAY* display = al_create_display(largura_tela, altura_tela);
 	al_set_window_position(display, 200, 200);
 
-	//
+
 
 	//variaveis	
 	ALLEGRO_BITMAP* menuImg = al_load_bitmap("Imagens/MenuImagm.png");
@@ -649,6 +673,7 @@ int main() {
 	};
 
 	al_play_sample(trilha, 0.5, 0.0, 1.0, ALLEGRO_PLAYMODE_LOOP, NULL);
+	record = carregar_record();
 //jogo rodando
 	while (rodando) {
 		ALLEGRO_EVENT evento;
@@ -792,7 +817,7 @@ int main() {
 
 				//chamando a função
 				movimentacao(&principal, largura_tela);
-				recordPontos(principal, pontos, &record);
+				recordPontos(pontos, &record);
 
 				// Calcula o centro horizontal do jogador
 				float jogadorCentroX = (principal.xi + principal.xf) / 2;
