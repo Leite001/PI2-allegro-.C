@@ -1,23 +1,8 @@
-﻿  LaboratorioJOGO.c
-  Skelements.c
-C:\Users\arthu\OneDrive\Documentos\GitHub\PI2-allegro-.C\PI2\Skelements.c(992,63): warning C4133: 'função': tipos incompatíveis - de 'ALLEGRO_KEYBOARD_STATE *' para 'ALLEGRO_KEYBOARD_EVENT *'
-LaboratorioJOGO.obj : error LNK2001: símbolo externo não resolvido __imp_al_draw_multiline_text
-LaboratorioJOGO.obj : error LNK2001: símbolo externo não resolvido __imp_al_draw_text
-LaboratorioJOGO.obj : error LNK2001: símbolo externo não resolvido __imp_al_draw_textf
-LaboratorioJOGO.obj : error LNK2001: símbolo externo não resolvido __imp_al_draw_line
-LaboratorioJOGO.obj : error LNK2001: símbolo externo não resolvido __imp_al_draw_rectangle
-LaboratorioJOGO.obj : error LNK2001: símbolo externo não resolvido __imp_al_draw_filled_rectangle
-Skelements.obj : error LNK2001: símbolo externo não resolvido __imp_al_init_image_addon
-Skelements.obj : error LNK2001: símbolo externo não resolvido __imp_al_draw_filled_circle
-Skelements.obj : error LNK2001: símbolo externo não resolvido __imp_al_init_ttf_addon
-Skelements.obj : error LNK2001: símbolo externo não resolvido __imp_al_uninstall_audio
-Skelements.obj : error LNK2001: símbolo externo não resolvido __imp_al_init_font_addon
-Skelements.obj : error LNK2001: símbolo externo não resolvido __imp_al_load_ttf_font
-Skelements.obj : error LNK2001: símbolo externo não resolvido __imp_al_install_audio
-Skelements.obj : error LNK2001: símbolo externo não resolvido __imp_al_play_sample
-Skelements.obj : error LNK2001: símbolo externo não resolvido __imp_al_init_primitives_addon
-Skelements.obj : error LNK2001: símbolo externo não resolvido __imp_al_reserve_samples
-Skelements.obj : error LNK2001: símbolo externo não resolvido __imp_al_destroy_sample
-Skelements.obj : error LNK2001: símbolo externo não resolvido __imp_al_load_sample
-Skelements.obj : error LNK2001: símbolo externo não resolvido __imp_al_init_acodec_addon
-C:\Users\arthu\OneDrive\Documentos\GitHub\PI2-allegro-.C\PI2\x64\Release\PI2.exe : fatal error LNK1120: 19 externo não resolvidos
+﻿  Skelements.c
+C:\Users\arthu\OneDrive\Documentos\GitHub\PI2-allegro-.C\PI2\Skelements.c(990,63): warning C4133: 'função': tipos incompatíveis - de 'ALLEGRO_KEYBOARD_STATE *' para 'ALLEGRO_KEYBOARD_EVENT *'
+  Gerando código
+  5 of 21 functions (23.8%) were compiled, the rest were copied from previous compilation.
+    0 functions were new in current compilation
+    0 functions had inline decision re-evaluated but remain unchanged
+  Finalizada a geração de código
+  PI2.vcxproj -> C:\Users\arthu\OneDrive\Documentos\GitHub\PI2-allegro-.C\PI2\x64\Release\PI2.exe

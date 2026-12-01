@@ -1,9 +1,11 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.14.36327.8 d17.14
+# Visual Studio Version 18
+VisualStudioVersion = 18.11.12402.416
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "PI2", "PI2.vcxproj", "{A2A07690-39C3-4F23-8518-9B90C4A96BE9}"
+EndProject
+Project("{54435603-DBB4-11D2-8724-00A0C9A8B90C}") = "InstaladorJogoPI2", "..\InstaladorJogoPI2\InstaladorJogoPI2.vdproj", "{ACE2F7C4-654C-C0A1-9CDD-C74BD9B48705}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -13,14 +15,19 @@ Global
 		Release|x86 = Release|x86
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{A2A07690-39C3-4F23-8518-9B90C4A96BE9}.Debug|x64.ActiveCfg = Debug|x64
-		{A2A07690-39C3-4F23-8518-9B90C4A96BE9}.Debug|x64.Build.0 = Debug|x64
+		{A2A07690-39C3-4F23-8518-9B90C4A96BE9}.Debug|x64.ActiveCfg = Release|x64
+		{A2A07690-39C3-4F23-8518-9B90C4A96BE9}.Debug|x64.Build.0 = Release|x64
 		{A2A07690-39C3-4F23-8518-9B90C4A96BE9}.Debug|x86.ActiveCfg = Debug|Win32
 		{A2A07690-39C3-4F23-8518-9B90C4A96BE9}.Debug|x86.Build.0 = Debug|Win32
 		{A2A07690-39C3-4F23-8518-9B90C4A96BE9}.Release|x64.ActiveCfg = Release|x64
 		{A2A07690-39C3-4F23-8518-9B90C4A96BE9}.Release|x64.Build.0 = Release|x64
 		{A2A07690-39C3-4F23-8518-9B90C4A96BE9}.Release|x86.ActiveCfg = Release|Win32
 		{A2A07690-39C3-4F23-8518-9B90C4A96BE9}.Release|x86.Build.0 = Release|Win32
+		{ACE2F7C4-654C-C0A1-9CDD-C74BD9B48705}.Debug|x64.ActiveCfg = Debug
+		{ACE2F7C4-654C-C0A1-9CDD-C74BD9B48705}.Debug|x86.ActiveCfg = Debug
+		{ACE2F7C4-654C-C0A1-9CDD-C74BD9B48705}.Release|x64.ActiveCfg = Release
+		{ACE2F7C4-654C-C0A1-9CDD-C74BD9B48705}.Release|x64.Build.0 = Release
+		{ACE2F7C4-654C-C0A1-9CDD-C74BD9B48705}.Release|x86.ActiveCfg = Release
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

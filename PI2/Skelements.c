@@ -57,7 +57,6 @@ int carregar_record() {
 		fscanf_s(arquivo, "%d", &record);
 		fclose(arquivo);
 	}
-	printf("Recorde carregado: %d\n", record);
 	return record;
 }
 
@@ -70,7 +69,6 @@ void salvar_record(int record) {
 		fprintf(arquivo, "%d", record);
 		fclose(arquivo);
 	}
-	printf("Salvando recorde: %d\n", record);
 }
 
 void recordPontos(int pontos, int* record) {
